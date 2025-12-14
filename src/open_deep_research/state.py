@@ -21,6 +21,16 @@ class ConductResearch(BaseModel):
 class ResearchComplete(BaseModel):
     """Call this tool to indicate that the research is complete."""
 
+class ConductRAGResearch(BaseModel):
+    """Call this tool to conduct RAG-based research from vector database."""
+    research_topic: str = Field(
+        description="The topic to research using RAG. Should be a single topic, and should be described in high detail (at least a paragraph).",
+    )
+    retrieval_query: Optional[str] = Field(
+        default=None,
+        description="Optional specific query for vector search (if different from research_topic). Use this when you need to search with different keywords than the research topic description."
+    )
+
 class Summary(BaseModel):
     """Research summary with key findings."""
     

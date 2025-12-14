@@ -7,6 +7,13 @@ from typing import Any, List, Optional
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, Field
 
+# Import RAGConfig from rag module
+try:
+    from open_deep_research.rag import RAGConfig
+except ImportError:
+    # Fallback: RAGConfig not available if rag module is not imported
+    RAGConfig = None
+
 
 class SearchAPI(Enum):
     """Enumeration of available search API providers."""
@@ -228,6 +235,17 @@ class Configuration(BaseModel):
             "x_oap_ui_config": {
                 "type": "text",
                 "description": "Any additional instructions to pass along to the Agent regarding the MCP tools that are available to it."
+            }
+        }
+    )
+    # RAG Configuration
+    rag_config: Optional["RAGConfig"] = Field(
+        default=None,
+        optional=True,
+        metadata={
+            "x_oap_ui_config": {
+                "type": "object",
+                "description": "RAG agent configuration for vector database integration"
             }
         }
     )
